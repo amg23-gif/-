@@ -1,0 +1,42 @@
+model:
+  payload_bits: 128
+  key_dim: 256
+  base_channels: 64
+  n_residual: 8
+  max_delta: 0.001
+  sample_rate: 22050
+  chunk_duration: 5.0
+
+training:
+  epochs: 200
+  batch_size: 16
+  lr_encoder: 0.0001
+  lr_decoder: 0.0001
+  lr_discriminator: 0.0001
+  lambda_imperceptible: 10.0
+  lambda_payload: 5.0
+  lambda_adversarial: 1.0
+  lambda_robustness: 3.0
+  warmup_epochs: 10
+  save_path: "pretrained/"
+
+detection_thresholds:
+  bit_accuracy_match: 0.85
+  confidence_high: 0.95
+  confidence_medium: 0.85
+  confidence_low: 0.70
+
+attack_augmentation:
+  noise_prob: 0.5
+  noise_max_level: 0.001
+  quantize_prob: 0.3
+  phase_jitter_prob: 0.3
+  phase_jitter_range: 100
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 2
+  max_file_size_mb: 500
+  allowed_audio_formats: [".mp3", ".wav", ".flac", ".ogg", ".aac"]
+  allowed_video_formats: [".mp4", ".avi", ".mkv", ".mov"]
